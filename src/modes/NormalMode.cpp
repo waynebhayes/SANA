@@ -77,11 +77,12 @@ void NormalMode::run(ArgumentParser& args) {
     assert(A.isCorrectlyDefined(G1, G2) and "Resulting alignment is not correctly defined");
 
     string fileName = args.strings["-o"];
-    bool multi_iter_only = (args.bools["-multi-iteration-only"] ? true : false);
+    bool multi_iter_only = args.bools["-multi-iteration-only"],
+         output_ccs_el   = args.bools["-output-ccs-el"];
 
     // FIXME: just assume it's true but print the BEST one FIRST
     if (reportAll == 0) {
-        Report::saveReport(G1, G2, A, M, method, fileName, !multi_iter_only);
+        Report::saveReport(G1, G2, A, M, method, fileName, output_ccs_el&&!multi_iter_only);
         Report::saveLocalMeasures(G1, G2, A, M, method, args.strings["-localScoresFile"]);
     } else {
         fileName = Report::getFileName(fileName, G1, G2, method, A, "out");
@@ -91,7 +92,7 @@ void NormalMode::run(ArgumentParser& args) {
         ofstream outOfs(fileName);
         ofstream localMeasureOfs(localMeasureFileName);
 
-        if (!multi_iter_only) {
+        if (output_ccs_el && !multi_iter_only) {
             Graph CS = G1.graphIntersection(G2, *(A.getVector()));
             string aligGraphFileName = baseName + ".ccs-el";
             cout << "Saving common subgraph in edge list format as \"" << aligGraphFileName << "\"" << endl;

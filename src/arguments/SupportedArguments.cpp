@@ -113,6 +113,7 @@ vector<array<string, 6>> supportedArguments = {
     { "-lock-same-names", "bool", "false", "Node-to-Node Locking", "Locks nodes with same name together.", "0" },
     { "-seed", "double", "RANDOM", "Random Seed", "Serves as a random seed in SANA.", "0" },
     { "-multi-iteration-only", "bool", "false", "Multi-Pairwise Iteration", "Skip all analysis for a normal iteration, just do the anneal", "0"},
+    { "-output-ccs-el", "bool", "false", "output .ccs-el files", ".ccs-el output files are huge, so skip their output by default", "0"},
 
     { "-use-score-based-goldilocks", "bool", "false", "Use score based regression", "use score rather than pBad to compute goldilocks zone", "0" },
     { "END Additional options to consider when method is \"sana\" (the default)", "", "banner", "", "", "0" },
